@@ -4,13 +4,7 @@
 This lab involved implementing a single-clock FIFO in Verilog using BRAM. The FIFO stores 32 entries that are each 16 bits wide. The design includes read and write control, status flags, a data count output, and a valid output signal. A Python script was used to generate test data, and a Tcl script was used to create the Vivado project.
 
 ## Block Diagram
-```mermaid
-flowchart LR
-    IN["write_enable, read_enable, data_in"] --> CTRL["Control logic<br/>pointers and count"]
-    CTRL --> BRAM["Block RAM<br/>32 x 16"]
-    CTRL --> FLAGS["full, empty,<br/>almost_full, almost_empty,<br/>data_count"]
-    BRAM --> OUT["data_out, valid"]
-```
+
 
 ## Design Summary
 The sc_fifo module uses a write pointer, a read pointer, and a count register to keep track of the data stored in the FIFO. A write is accepted when write_enable is high and the FIFO is not full. A read is accepted when read_enable is high and the FIFO is not empty. The count goes up when only a write happens, goes down when only a read happens, and stays the same when both or neither happen.
