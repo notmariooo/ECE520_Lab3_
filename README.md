@@ -27,3 +27,4 @@ The design works as intended, with no current known issues. DEPTH must be a powe
 
 ## References
 ECE 520/L Lab 3 - BRAM FIFO Manual.
+Claude
