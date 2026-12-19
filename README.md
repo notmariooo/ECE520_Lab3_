@@ -3,8 +3,6 @@
 ## Overview
 This lab involved implementing a single-clock FIFO in Verilog using BRAM. The FIFO stores 32 entries that are each 16 bits wide. The design includes read and write control, status flags, a data count output, and a valid output signal. A Python script was used to generate test data, and a Tcl script was used to create the Vivado project.
 
-## Block Diagram
-
 
 ## Design Summary
 The sc_fifo module uses a write pointer, a read pointer, and a count register to keep track of the data stored in the FIFO. A write is accepted when write_enable is high and the FIFO is not full. A read is accepted when read_enable is high and the FIFO is not empty. The count goes up when only a write happens, goes down when only a read happens, and stays the same when both or neither happen.
@@ -20,7 +18,19 @@ The tests check the reset behavior, writing and reading all 1s and all 0s, alter
 
 A Python script was used to generate 32 random 16-bit values that were stored in input_data.txt. These values were written into the FIFO and read back and compared with the original values.
 
-All tests passed with READ_LATENCY set to 1, 2, and 8.
+All tests passed with 0 errors at read latencies of 1, 2, and 8.
+
+**READ_LATENCY = 1**
+<img width="1920" height="1080" alt="lab3_sim_latency1" src="https://github.com/user-attachments/assets/41a350fb-3f4e-441c-b7f1-a7b656487db9" />
+
+
+**READ_LATENCY = 2**
+<img width="1920" height="1080" alt="lab3_sim_latency2" src="https://github.com/user-attachments/assets/e32ef8c9-c682-49f3-b603-7d71a489ba11" />
+
+
+**READ_LATENCY = 8**
+<img width="1920" height="1080" alt="lab3_sim_latency8" src="https://github.com/user-attachments/assets/7082e012-2499-4e93-a0a2-b54e649c37dc" />
+
 
 ## Known Issues or Limitations
 The design works as intended, with no current known issues. DEPTH must be a power of 2.
